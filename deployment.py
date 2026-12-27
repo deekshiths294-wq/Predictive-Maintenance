@@ -1,90 +1,104 @@
-
-import pandas as pd
 import streamlit as st
-import pickle
 
-# Load trained model
-model_path = "Model/model.pkl"
+st.set_page_config(
+    page_title="Predictive Maintenance System",
+    page_icon="⚙️",
+    layout="wide"
+)
 
-with open(model_path, "rb") as file:
-    model = pickle.load(file)
+# Main heading
+col1, col2 = st.columns([1, 3])
 
-# Application title
-st.title("Predictive Maintenance System")
-st.success("Model loaded successfully!")
+with col1:
+    st.image("assets/logo.png", width=220)
 
-st.write("Enter machine details to predict machine failure.")
+with col2:
+    st.title("Predictive Maintenance System")
+    st.caption("Smart Industrial Machine Monitoring & Failure Prediction")
 
-# Input form
-with st.form("input_form"):
+st.markdown("---")
 
-    col1, col2 = st.columns(2)
+# Welcome section
+st.subheader("Welcome to the Monitoring Dashboard")
 
-    with col1:
-        air_temperature = st.number_input(
-            "Air Temperature [K]",
-            min_value=290.0,
-            max_value=320.0,
-            value=300.0
-        )
+st.write(
+    """
+    This system uses Machine Learning to analyse machine operating
+    parameters and predict potential machine failures.
 
-        process_temperature = st.number_input(
-            "Process Temperature [K]",
-            min_value=290.0,
-            max_value=320.0,
-            value=310.0
-        )
+    Explore the pages in the sidebar to monitor the project,
+    predict machine failures, and understand model performance.
+    """
+)
 
-        rotational_speed = st.number_input(
-            "Rotational Speed [rpm]",
-            min_value=1000,
-            max_value=3000,
-            value=1500
-        )
+st.markdown("---")
 
-    with col2:
-        torque = st.number_input(
-            "Torque [Nm]",
-            min_value=0.0,
-            max_value=100.0,
-            value=40.0
-        )
+# Dashboard metrics
+st.subheader("System Overview")
 
-        tool_wear = st.number_input(
-            "Tool Wear [min]",
-            min_value=0,
-            max_value=300,
-            value=100
-        )
+col1, col2, col3, col4 = st.columns(4)
 
-        type_of_machine = st.selectbox(
-            "Type of Machine",
-            ["L", "M", "H"]
-        )
+with col1:
+    st.metric("Dataset Records", "10,000")
 
-    submitted = st.form_submit_button("Predict")
+with col2:
+    st.metric("Input Parameters", "6")
 
-    if submitted:
+with col3:
+    st.metric("Model Accuracy", "95.9%")
 
-        # Convert machine type into numerical value
-        type_map = {"L": 0, "M": 1, "H": 2}
+with col4:
+    st.metric("ML Algorithm", "Decision Tree")
 
-        # Prepare input data using training feature names
-        df = pd.DataFrame({
-            "Type": [type_map[type_of_machine]],
-            "Air temperature [K]": [air_temperature],
-            "Process temperature [K]": [process_temperature],
-            "Rotational speed [rpm]": [rotational_speed],
-            "Torque [Nm]": [torque],
-            "Tool wear [min]": [tool_wear]
-        })
+st.markdown("---")
 
-        # Predict machine failure
-        prediction = model.predict(df)[0]
+# Navigation information
+st.subheader("Application Modules")
 
-        st.subheader("Prediction Result")
+col1, col2 = st.columns(2)
 
-        if prediction == 1:
-            st.error("Warning! The machine requires maintenance.")
-        else:
-            st.success("The machine is predicted to operate normally.")
+with col1:
+    st.markdown("### 📊 Overview")
+    st.write(
+        "View the system summary, machine parameters "
+        "and project information."
+    )
+
+    st.markdown("### ⚙️ Machine Prediction")
+    st.write(
+        "Enter machine operating conditions and predict "
+        "possible machine failure."
+    )
+
+with col2:
+    st.markdown("### 📈 Model Performance")
+    st.write(
+        "Explore model evaluation metrics, classification "
+        "results and confusion matrix."
+    )
+
+    st.markdown("### 📘 About Project")
+    st.write(
+        "Learn about the dataset, technologies, objectives "
+        "and machine learning workflow."
+    )
+
+st.markdown("---")
+
+# Model information
+st.subheader("Model Information")
+
+st.info(
+    "The system uses a trained Decision Tree Classifier "
+    "to predict normal operation or possible machine failure."
+)
+
+st.warning(
+    "The model has 40% precision and 67% recall for the "
+    "failure class. Predictions should support maintenance "
+    "decisions, not replace physical inspections."
+)
+
+st.markdown("---")
+
+st.caption("Predictive Maintenance System | Machine Learning Project")
